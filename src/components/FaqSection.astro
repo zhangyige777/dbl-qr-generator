@@ -1,0 +1,23 @@
+---
+interface Props {
+  faqs: Array<{ question: string; answer: string }>;
+}
+
+const { faqs } = Astro.props;
+---
+<div class="space-y-3 mt-8">
+  <h2 class="text-xl font-bold text-slate-900">Frequently Asked Questions</h2>
+  {faqs.map((faq) => (
+    <details class="bg-white rounded-lg shadow-sm border border-slate-200 group">
+      <summary class="px-4 py-3 cursor-pointer font-medium text-slate-800 hover:text-blue-700 transition list-none flex items-center justify-between">
+        <span>{faq.question}</span>
+        <svg class="icon w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform shrink-0 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </summary>
+      <div class="px-4 pb-3 text-sm text-slate-600 leading-relaxed">
+        {faq.answer}
+      </div>
+    </details>
+  ))}
+</div>

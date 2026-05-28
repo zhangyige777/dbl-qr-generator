@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QrGenerator from '../components/QrGenerator.astro';
+import SeoContent from '../components/SeoContent.astro';
+import FaqSection from '../components/FaqSection.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+const title = 'Dragon Ball Legends QR Generator — Free DBL Friend Code QR Maker';
+const description = 'Generate a QR code for your Dragon Ball Legends friend code instantly. Free, safe, no sign-up. Share your DBL code with one scan.';
+
+const faqs = [
+  {
+    question: 'What is a Dragon Ball Legends friend code?',
+    answer: 'A friend code is a unique numeric identifier assigned to every Dragon Ball Legends player. Other players can use it to send you a friend request in the game.',
+  },
+  {
+    question: 'How do I find my Dragon Ball Legends friend code?',
+    answer: 'Open the game, go to Menu > Friends > Add Friend. Your friend code will be displayed at the top of the screen.',
+  },
+  {
+    question: 'Is this QR generator free to use?',
+    answer: 'Yes, this tool is completely free. There are no sign-ups, subscriptions, or hidden fees.',
+  },
+  {
+    question: 'Can I use this tool on my phone?',
+    answer: 'Yes. This generator is designed to work on mobile browsers. You can generate, download, and share QR codes directly from your phone.',
+  },
+  {
+    question: 'Does this tool work for Dragon Ball Z Dokkan Battle?',
+    answer: 'No. This tool is specifically designed for Dragon Ball Legends friend codes. Dokkan Battle uses a different friend ID system.',
+  },
+  {
+    question: 'Is my friend code stored anywhere?',
+    answer: 'No. Your friend code is processed entirely in your browser. Nothing is sent to a server or stored in any database.',
+  },
+  {
+    question: 'How do I scan a Dragon Ball Legends QR code?',
+    answer: 'In the game, go to Menu > Friends > Add Friend and tap the QR code scanner icon. Point your camera at the QR code to send a friend request automatically.',
+  },
+  {
+    question: 'Can I share my QR code on social media?',
+    answer: 'Yes. Download the QR image and post it on Discord, Reddit, Twitter, or any platform where fellow DBL players can scan it.',
+  },
+  {
+    question: 'Is this tool affiliated with Bandai Namco?',
+    answer: 'No. This is an unofficial fan-made tool. It is not endorsed by or affiliated with Bandai Namco Entertainment or the Dragon Ball Legends development team.',
+  },
+  {
+    question: 'What formats can I download the QR code in?',
+    answer: 'The QR code is downloaded as a PNG image file, which works on all devices and platforms.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Dragon Ball Legends QR Generator',
+    description: 'Free online tool to generate QR codes from Dragon Ball Legends friend codes. No sign-up required.',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (web browser)',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to Generate a Dragon Ball Legends QR Code',
+    description: 'Step-by-step guide to creating a QR code for your DBL friend code.',
+    step: [
+      {
+        '@type': 'HowToStep',
+        name: 'Enter your friend code',
+        text: 'Type your Dragon Ball Legends friend code (6 to 12 digits) into the input field.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Generate the QR code',
+        text: 'Click the Generate QR Code button to create your QR code instantly.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Download or share',
+        text: 'Click Download QR to save the image, or Copy Link to get a shareable URL.',
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: new URL('/', Astro.site).toString(),
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Dragon Ball Legends QR Generator',
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <QrGenerator />
+  <AdSlot />
+  <SeoContent />
+  <AdSlot />
+  <FaqSection faqs={faqs} />
+</BaseLayout>
